@@ -15,7 +15,8 @@ def generate_launch_description():
     static_tf = Node(
         package='tf2_ros',
         executable='static_transform_publisher',
-        arguments=['0','0','0','0','0','0','zed_camera_link','gps'],
+        arguments=['0', '0', '0', '0', '0', '0',
+                   'zed_camera_link', 'gps'],
         output='screen'
     )
 
@@ -33,8 +34,9 @@ def generate_launch_description():
         name='navsat_transform',
         parameters=[navsat],
         remappings=[
+            ('imu/data', '/zed/zed_node/imu/data'),
             ('gps/fix', '/gps/fix'),
-            ('odometry/filtered', '/odometry/filtered')
+            ('odometry/filtered', '/odometry/local')
         ],
         output='screen'
     )
@@ -48,25 +50,9 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
+        ekf_local_node,
 
-        # 1️⃣ TF first (GPS frame must exist)
-        static_tf,
-
-        # 2️⃣ ekf_local AFTER ZED topics exist
-        TimerAction(
-            period=2.5,
-            actions=[ekf_local_node]
-        ),
-
-        # 3️⃣ navsat AFTER ekf_local is publishing
-        TimerAction(
-            period=4.5,
-            actions=[navsat_node]
-        ),
-
-        # 4️⃣ ekf_global LAST
-        TimerAction(
-            period=7.0,
-            actions=[ekf_global_node]
-        ),
+        TimerAction(period=2.0, actions=[static_tf]),
+        TimerAction(period=6.0, actions=[navsat_node]),
+        TimerAction(period=12.0, actions=[ekf_global_node]),
     ])

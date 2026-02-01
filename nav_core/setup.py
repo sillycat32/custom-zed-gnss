@@ -1,6 +1,6 @@
 from setuptools import find_packages, setup
 
-package_name = 'gps_bridge'
+package_name = 'nav_core'
 
 setup(
     name=package_name,
@@ -13,18 +13,17 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='aniruddha',
-    maintainer_email='anirao1214@gmail.com',
+    maintainer='batman',
+    maintainer_email='batman@todo.todo',
     description='TODO: Package description',
     license='TODO: License declaration',
-    extras_require={
-        'test': [
-            'pytest',
-        ],
-    },
+    tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'gps_udp_node = gps_bridge.gps_udp_node:main',
+            'odom_listener = nav_core.odom_listener:main',
+            'map_listener = nav_core.map_listener:main',
+            'planner_node = nav_core.planner_node:main',
+            'occupancy_node = nav_core.cloud_to_grid:main'
         ],
     },
 )

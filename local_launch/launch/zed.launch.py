@@ -21,7 +21,7 @@ def generate_launch_description():
                 'camera_model': 'zed2',
                 'ros_params_override_path': zed_params,
                 'positional_tracking': 'true',
-                'publish_tf': 'true'
+                'publish_tf': 'false'
             }.items()
         )
     ])
